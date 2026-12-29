@@ -8,7 +8,7 @@
   body {
     margin: 0;
     padding: 0;
-    background-image: url('bg_cute_01.png');
+    background-image: url('bg_01.png');
     background-size: cover;
     background-position: center;
     min-height: 100vh;
@@ -74,13 +74,11 @@
   /* 「シンデ」の部分に重ねる透明の隠しリンク */
   .secret-link {
     position: absolute;
-    bottom: 2%;   /* 画像の下から2%の位置 */
-    left: 22%;    /* 左から22%の位置（「シンデ」あたり） */
-    width: 18%;   /* 横幅18% */
-    height: 10%;  /* 高さ10% */
-    /* 位置を確認したい時は下の行のコメントを外すと赤い枠が見えます */
-    /* background: rgba(255, 0, 0, 0.4); */
-    cursor: default; /* バレないようにカーソルを変えない */
+    bottom: 2%;
+    left: 22%;
+    width: 18%;
+    height: 10%;
+    cursor: default;
   }
 
   /* 閉じるボタン */
@@ -102,7 +100,7 @@
 
   <!-- 遊ぶ・説明ボタン -->
   <div class="btn-area">
-    <img src="btn_play.png" alt="遊ぶ" class="btn" onclick="startGame()">
+    <img src="btnp_play.png" alt="遊ぶ" class="btn" onclick="startGame()">
     <img src="btn_help.png" alt="説明" class="btn" onclick="openHelp()">
   </div>
 
@@ -112,7 +110,7 @@
       <div class="help-wrapper" style="margin: 0 auto;">
         <img src="help_text.png" alt="セツメイ">
         <!-- 「シンデ」を押すとYouTubeへ飛ぶ隠しリンク -->
-        <a href="https://youtu.be/dEFeWz1qDG0" target="_blank" class="secret-link"></a>
+        <a href="https://youtu.be" target="_blank" class="secret-link"></a>
       </div>
       <button class="close-btn" onclick="closeHelp()">とじる</button>
     </div>
@@ -128,7 +126,6 @@
   }
 
   function startGame() {
-    // ここに「遊ぶ」を押した時のページ遷移や演出を入れます
     alert('ゲームスタート！（※次の画面を作ったらここに繋げます）');
   }
 </script>
