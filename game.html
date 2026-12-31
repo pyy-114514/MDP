@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>まりもドリイムパーク</title>
+<style>
+  * {
+    box-sizing: border-box;
+    user-select: none;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #000;
+    background-image: url('bg_03.png');
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    font-family: sans-serif;
+    cursor: pointer;
+  }
+
+  /* 立ち絵エリア */
+  .character-area {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    margin-bottom: -20px;
+    z-index: 10;
+    transition: opacity 0.6s ease;
+  }
+
+  .character-img {
+    width: 75%;
+    max-width: 340px;
+    height: auto;
+    display: block;
+  }
+
+  /* 最初の1〜2秒ぴょこぴょこ動くアニメーション */
+  @keyframes pyoko {
+    0%, 100% { transform: translateY(0); }
+    25% { transform: translateY(-14px); }
+    50% { transform: translateY(0); }
+    75% { transform: translateY(-8px); }
+  }
+
+  .is-hopping {
+    animation: pyoko 0.75s ease-in-out 2; /* 0.75秒×2回＝1.5秒間ぴょこぴょこ */
+  }
+
+  /* セリフ枠エリア */
+  .message-wrapper {
+    position: relative;
+    width: 92%;
+    max-width: 680px;
+    margin-bottom: 24px;
+    z-index: 20;
+    transition: opacity 0.5s ease;
+  }
+
+  .message-bg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* 枠内のテキスト配置 */
+  .message-text {
+    position: absolute;
+    top: 22%;
+    left: 10%;
+    right: 10%;
+    bottom: 20%;
+    color: #4a3b52;
+    font-size: clamp(15px, 3.8vw, 21px);
+    font-weight: bold;
+    line-height: 1.6;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    word-break: break-word;
+  }
+
+  /* 次へ進む合図の小さな三角 */
+  .next-indicator {
+    position: absolute;
+    bottom: 14%;
+    right: 8%;
+    color: #9b72cf;
+    font-size: 16px;
+    animation: blink 1s infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; }
+  }
+
+  /* 探索開始の仮表示 */
+  #explore-notice {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #fff;
+    background: rgba(0, 0, 0, 0.65);
+    padding: 16px 28px;
+    border-radius: 8px;
+    font-size: 16px;
+    letter-spacing: 0.1em;
+    z-index: 30;
+  }
+</style>
+</head>
+<body onclick="nextDialogue()">
+
+  <!-- まりもちゃん立ち絵 -->
+  <div class="character-area" id="char-area">
+    <img src="img_07.png" alt="まりも" class="character-img" id="char-img">
+  </div>
+
+  <!-- セリフ枠 -->
+  <div class="message-wrapper" id="msg-box">
+    <img src="msg_01.png" alt="" class="message-bg">
+    <div class="message-text" id="msg-text"></div>
+    <div class="next-indicator">▼</div>
+  </div>
+
+  <!-- 探索パート移行後の仮表示 -->
+  <div id="explore-notice">（※ここから探索パートへ繋がります）</div>
+
+<script>
+  const dialogues = [
+    "わあ、やっとニンゲンさんが来てくれた！こんにちは、わたしはまりもだよ！",
+    "この『まりもドリイムパーク』はね、とっても広くて素敵な場所なの。でも、まだエガオが足りないんだ。",
+    "だからお願い！パークの中をまわって、いろんな場所にいるみんなにエガオをさかせてあげてほしいの！",
+    "やり方はかんたん、気になる場所をクリックするだけ！わたしはちょっと準備があるから、先に行っててね。"
+  ];
+
+  let currentIndex = 0;
+  let isFinished = false;
+
+  const charImg = document.getElementById('char-img');
+  const charArea = document.getElementById('char-area');
+  const msgBox = document.getElementById('msg-box');
+  const msgText = document.getElementById('msg-text');
+  const exploreNotice = document.getElementById('explore-notice');
+
+  function triggerHop() {
+    charImg.classList.remove('is-hopping');
+    void charImg.offsetWidth; // アニメーションをリセットして再発火
+    charImg.classList.add('is-hopping');
+  }
+
+  function showDialogue(index) {
+    msgText.textContent = dialogues[index];
+    triggerHop();
+  }
+
+  function nextDialogue() {
+    if (isFinished) return;
+
+    currentIndex++;
+    if (currentIndex < dialogues.length) {
+      showDialogue(currentIndex);
+    } else {
+      // 会話終了後、まりもちゃんが去って無言の探索パートへ
+      isFinished = true;
+      charArea.style.opacity = '0';
+      msgBox.style.opacity = '0';
+      setTimeout(() => {
+        charArea.style.display = 'none';
+        msgBox.style.display = 'none';
+        exploreNotice.style.display = 'block';
+      }, 600);
+    }
+  }
+
+  // 初期表示
+  window.onload = () => {
+    showDialogue(0);
+  };
+</script>
+
+</body>
+</html>
