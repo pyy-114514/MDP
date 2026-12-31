@@ -58,7 +58,6 @@
     z-index: 100;
   }
 
-  /* 説明画像と隠しリンクの基準枠 */
   .help-wrapper {
     position: relative;
     width: 90%;
@@ -71,7 +70,6 @@
     border-radius: 8px;
   }
 
-  /* 「シンデ」の部分に重ねる透明の隠しリンク */
   .secret-link {
     position: absolute;
     bottom: 2%;
@@ -109,8 +107,7 @@
     <div style="text-align: center; width: 100%;">
       <div class="help-wrapper" style="margin: 0 auto;">
         <img src="help_text.png" alt="セツメイ">
-        <!-- 「シンデ」を押すとYouTubeへ飛ぶ隠しリンク -->
-        <a href="https://youtu.be" target="_blank" class="secret-link"></a>
+        <a href="https://youtube.com/shorts/jYSNVkRJqeg" target="_blank" class="secret-link"></a>
       </div>
       <button class="close-btn" onclick="closeHelp()">とじる</button>
     </div>
@@ -126,7 +123,7 @@
   }
 
   function startGame() {
-    alert('ゲームスタート！（※次の画面を作ったらここに繋げます）');
+    window.location.href = 'game.html';
   }
 </script>
 
