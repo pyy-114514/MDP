@@ -10,14 +10,14 @@
     user-select: none;
   }
 
-  body {
+    body {
     margin: 0;
     padding: 0;
     background-color: #000;
     background-image: url('bg_03.png');
     background-size: cover;
     background-position: center;
-    height: 100vh;
+    height: 100dvh;
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -27,70 +27,31 @@
     cursor: pointer;
   }
 
-  /* 立ち絵エリア */
-  .character-area {
-    position: relative;
-    width: 100%;
-    max-width: 500px;
-    display: flex;
-    justify-content: center;
-    align-items: flex-end;
-    margin-bottom: -20px;
-    z-index: 10;
-    transition: opacity 0.6s ease;
-  }
-
-  .character-img {
-    width: 75%;
-    max-width: 340px;
-    height: auto;
-    display: block;
-  }
-
-  /* 最初の1〜2秒ぴょこぴょこ動くアニメーション */
-  @keyframes pyoko {
-    0%, 100% { transform: translateY(0); }
-    25% { transform: translateY(-14px); }
-    50% { transform: translateY(0); }
-    75% { transform: translateY(-8px); }
-  }
-
-  .is-hopping {
-    animation: pyoko 0.75s ease-in-out 2; /* 0.75秒×2回＝1.5秒間ぴょこぴょこ */
-  }
-
-  /* セリフ枠エリア */
   .message-wrapper {
     position: relative;
     width: 92%;
     max-width: 680px;
-    margin-bottom: 24px;
+    margin-bottom: 16px;
     z-index: 20;
     transition: opacity 0.5s ease;
   }
 
-  .message-bg {
-    width: 100%;
-    height: auto;
-    display: block;
-  }
-
-  /* 枠内のテキスト配置 */
   .message-text {
     position: absolute;
-    top: 22%;
-    left: 10%;
-    right: 10%;
-    bottom: 20%;
+    top: 16%;
+    left: 8%;
+    right: 8%;
+    bottom: 16%;
     color: #4a3b52;
-    font-size: clamp(15px, 3.8vw, 21px);
+    font-size: clamp(13px, 3.4vw, 19px);
     font-weight: bold;
-    line-height: 1.6;
+    line-height: 1.5;
     display: flex;
     align-items: center;
     justify-content: flex-start;
     word-break: break-word;
   }
+
 
   /* 次へ進む合図の小さな三角 */
   .next-indicator {
